@@ -4,18 +4,15 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-const PORT = process.env.PORT || 6969;
+const PORT = Number(process.env.PORT) || 6969;
 
-async function server() {
-  try {
-    await connectDB();
+try {
+  await connectDB();
 
-    app.listen(PORT, () => {
-      console.log(`server started on port: ${PORT}`);
-    });
-  } catch (error) {
-    console.log(`error starting server: ${error}`);
-  }
+  app.listen(PORT, () => {
+    console.log(`server started on port: ${PORT}`);
+  });
+} catch (error) {
+  console.log(`error starting server: ${error}`);
+  process.exit(1);
 }
-
-server();
