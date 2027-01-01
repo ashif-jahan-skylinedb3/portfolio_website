@@ -11,9 +11,7 @@ export const ProjectView = ({ project }) => {
   return (
     <article className="project-detail">
       {meta && (
-        <p className="eyebrow">
-          <span /> {meta}
-        </p>
+        <p className="eyebrow">{meta}</p>
       )}
       <h1>{project.title}</h1>
       {project.summary && <p className="lead">{project.summary}</p>}

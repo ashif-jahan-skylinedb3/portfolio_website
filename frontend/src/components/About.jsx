@@ -16,9 +16,7 @@ export const About = () => {
     <section className="about" id="about" aria-labelledby="about-title">
       <div className="about-grid">
         <div>
-          <p className="eyebrow">
-            <span /> Profile
-          </p>
+          <p className="eyebrow">Profile</p>
           <h2 id="about-title">About Ashif Jahan</h2>
         </div>
         <div className="about-bio">

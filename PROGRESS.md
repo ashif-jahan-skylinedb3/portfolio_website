@@ -90,17 +90,32 @@ The roadmap follows the project handoff.
 - [x] `npm run seed:demo`: sample content for development (removable with `-- --remove`)
 - [x] Tests: 89 API, 49 browser end-to-end (editor, articles, homepage) and 7 demo-seed checks, all passing
 
-## Restyle: light editorial (2027-01-02)
+## Restyle: black and gold (2027-01-02)
 
-- [x] Public site re-themed: ivory/charcoal, deep teal accent, muted gold hairlines, calmer serif headings,
-      system sans body, serif long-form text; removed the trendy touches (tight tracking, gold full stops,
-      corner brackets, hero grid and drift animation)
-- [x] Theme tokens in `index.css`; the admin keeps the dark theme via overrides, and the admin preview shows the
-      light public look (also fixed the admin `h1` rule shrinking the preview headline)
-- [x] Section headers with "View all" on the right; alternating paper bands; dark teal footer
-- [x] New homepage **Profile** section (`About.jsx`, frontend-only like the hero). MBA and Owner & CEO,
-      SkylineDB3 are real. The biography, years and sector are **[placeholders]** awaiting approved copy.
-- [x] Sample images in `seed:demo` regenerated in light tones
+- [x] Black and gold theme for the public site and the admin (the light editorial pass was replaced the same day)
+- [x] Fonts: Playfair Display (headings) and Inter (text), self-hosted Latin subsets with their OFL licences
+- [x] Decorative hairlines removed (eyebrow dashes, dividers, portrait offset frame); cards, highlights, article
+      rows, covers and the portrait use soft shadows with a faint gold edge instead
+- [x] Buttons: gold gradient with a light sweep and lift; outline button fills with gold; arrows nudge on hover
+- [x] Motion: staggered hero entrance, portrait settle and gold glow, shimmering gold surname, nav underline,
+      scroll-reveal for sections and cards (CSS scroll timelines), card hover lift; reduced motion respected
+- [x] Text sizes raised to a consistent scale (UI text at least 13px, body 17–18px)
+- [x] Homepage **Profile** section (`About.jsx`, frontend-only like the hero). MBA and Owner & CEO, SkylineDB3
+      are real. The biography, years and sector are **[placeholders]** awaiting approved copy.
+- [x] Favicon, theme colour and `seed:demo` sample images updated to black and gold
+- [x] Admin: CMS-style sidebar menu (Content / Account / Website groups with icons, active item highlight,
+      account card with avatar and Log out); on phones a top bar with a Menu button opens it as a drawer
+      (closes on navigation, backdrop click or Escape)
+
+## Hero portrait from the admin (2027-01-02)
+
+- [x] Decision: the hero portrait becomes editable (reverses "hero is frontend-only" for the photo only), stored in
+      a single `site` document
+- [x] API: `GET /api/site` (public), `PATCH /api/site` (protected, allowlisted, https or /uploads only)
+- [x] Admin → Homepage: upload / paste URL / remove, large preview at the hero's proportions, Save and Discard
+- [x] Hero loads the portrait from the API and falls back to the built-in photo
+- [x] Upload cleanup keeps files still used as the hero image
+- [x] Tests: 100 API checks and 67 browser checks passing
 
 ## Phase 5 and 6
 

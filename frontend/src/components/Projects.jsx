@@ -25,9 +25,7 @@ export const Projects = ({ featured = false }) => {
     <section className="projects" id="projects" aria-labelledby="projects-title">
       <div className="section-head">
         <div>
-          <p className="eyebrow">
-            <span /> Selected work
-          </p>
+          <p className="eyebrow">Selected work</p>
           <Heading id="projects-title">Projects &amp; ventures</Heading>
         </div>
         {featured && projects?.length > 0 && (

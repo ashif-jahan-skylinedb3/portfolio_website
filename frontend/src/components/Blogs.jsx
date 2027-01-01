@@ -22,9 +22,7 @@ export const Blogs = ({ latest = false }) => {
     <section className="articles" id="articles" aria-labelledby="articles-title">
       <div className="section-head">
         <div>
-          <p className="eyebrow">
-            <span /> Latest writing
-          </p>
+          <p className="eyebrow">Latest writing</p>
           <Heading id="articles-title">Articles</Heading>
         </div>
         {latest && blogs?.length > 0 && (

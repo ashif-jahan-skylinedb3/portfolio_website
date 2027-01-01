@@ -1,29 +1,66 @@
-/* Theme: light editorial for the public site. The admin overrides these in App.css (.admin). */
-:root,
-.admin-preview {
-  --paper: #f7f4ee;
-  --paper-alt: #eee8dd;
-  --ink: #1c2327;
-  --ink-body: #2f383c;
-  --ink-soft: #4f5a5e;
-  --rule: #dcd4c6;
-  --accent: #1f4a4f;
-  --accent-hover: #163a3e;
-  --accent-ink: #f7f4ee;
-  --gold: #b08d57;
-  --gold-text: #7d5f2e;
-  --media-bg: #e4ddd0;
-  --code-bg: #ebe4d8;
+/* Fonts: self-hosted Latin subsets (SIL Open Font License, see /fonts) */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/inter.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/playfair.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/playfair-italic.woff2") format("woff2");
+}
+
+/* Theme: black and gold, shared by the public site and the admin */
 :root {
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --paper: #0a0a0a;
+  --paper-alt: #101010;
+  --surface: #151515;
+  --surface-2: #1c1c1c;
+  --ink: #f5f1e8;
+  --ink-body: #dcd6ca;
+  --ink-soft: #aaa397;
+  --rule: #d4af5f26;
+  --accent: #d4af5f;
+  --accent-hover: #f0d78c;
+  --accent-ink: #0a0a0a;
+  --gold: #d4af5f;
+  --gold-text: #d4af5f;
+  --gold-gradient: linear-gradient(135deg, #f3dc94 0%, #d4af5f 45%, #a67c2e 100%);
+  --media-bg: #1a1a1a;
+  --code-bg: #1c1c1c;
+  --shadow: 0 18px 40px -18px #000000e6, 0 0 0 1px #d4af5f1f;
+  --shadow-hover: 0 28px 60px -20px #000000f2, 0 0 0 1px #d4af5f66, 0 0 48px -12px #d4af5f40;
+  --radius: 10px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --container: 1240px;
-  --gutter: clamp(24px, 6vw, 96px);
+  --gutter: clamp(20px, 6vw, 96px);
   /* Side padding that keeps content within --container while backgrounds stay full width */
   --inline: max(var(--gutter), calc((100% - var(--container)) / 2));
-  color-scheme: light;
+
+  color-scheme: dark;
   font-family: var(--sans);
+  font-size: 100%;
   font-weight: 400;
   color: var(--ink);
   background: var(--paper);
@@ -47,12 +84,13 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 6px;
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+  border-radius: 4px;
 }
 ::selection {
-  background: #d8c59f;
-  color: #1c2327;
+  background: #d4af5f;
+  color: #0a0a0a;
 }
 #root {
   min-height: 100svh;

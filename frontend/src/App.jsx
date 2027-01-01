@@ -10,6 +10,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProjectDetails } from "./pages/ProjectDetails";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { Login } from "./pages/admin/Login";
+import { ManageHomepage } from "./pages/admin/ManageHomepage";
 import { ManageProjects } from "./pages/admin/ManageProjects";
 import { Settings } from "./pages/admin/Settings";
 
@@ -36,6 +37,7 @@ export default function App() {
         <Route path="/admin/login" element={<Login />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Navigate to="projects" replace />} />
+          <Route path="homepage" element={<ManageHomepage />} />
           <Route path="projects" element={<ManageProjects />} />
           <Route
             path="blogs"

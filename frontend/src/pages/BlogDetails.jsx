@@ -12,9 +12,7 @@ export const BlogView = ({ blog }) => {
   return (
     <article className="project-detail">
       {meta && (
-        <p className="eyebrow">
-          <span /> {meta}
-        </p>
+        <p className="eyebrow">{meta}</p>
       )}
       <h1>{blog.title}</h1>
       {blog.excerpt && <p className="lead">{blog.excerpt}</p>}

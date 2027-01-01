@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import Blog from "../model/blogs.model.js";
 import Project from "../model/project.model.js";
+import Site from "../model/site.model.js";
 
 export const uploadDir = fileURLToPath(new URL("../../../uploads", import.meta.url));
 
@@ -47,7 +48,8 @@ export const removeUnusedUploads = async (urls) => {
     const pattern = url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const inUse =
       (await Project.exists({ coverImage: url })) ||
-      (await Blog.exists({ $or: [{ coverImage: url }, { body: { $regex: pattern } }] }));
+      (await Blog.exists({ $or: [{ coverImage: url }, { body: { $regex: pattern } }] })) ||
+      (await Site.exists({ heroImage: url }));
     if (!inUse) await fs.rm(path.join(uploadDir, path.basename(url)), { force: true });
   }
 };

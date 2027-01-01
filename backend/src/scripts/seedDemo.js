@@ -19,21 +19,21 @@ const sampleImage = async (accent) => {
   const rings = [140, 220, 300, 380, 460]
     .map((r) => `<circle cx="1180" cy="420" r="${r}" />`)
     .join("");
-  // Light tones to match the editorial theme; the accent gives each image its own tint
+  // Black and gold to match the site; the accent gives each image its own tint
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000">
     <defs>
       <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="${accent}" stop-opacity="0" /><stop offset="1" stop-color="${accent}" stop-opacity="0.35" />
+        <stop offset="0" stop-color="${accent}" stop-opacity="0" /><stop offset="1" stop-color="${accent}" stop-opacity="0.55" />
       </linearGradient>
       <radialGradient id="glow" cx="0.74" cy="0.42" r="0.5">
-        <stop offset="0" stop-color="#b08d57" stop-opacity="0.3" /><stop offset="1" stop-color="#b08d57" stop-opacity="0" />
+        <stop offset="0" stop-color="#d4af5f" stop-opacity="0.28" /><stop offset="1" stop-color="#d4af5f" stop-opacity="0" />
       </radialGradient>
     </defs>
-    <rect width="1600" height="1000" fill="#ebe4d8" />
+    <rect width="1600" height="1000" fill="#121212" />
     <rect width="1600" height="1000" fill="url(#tint)" />
     <rect width="1600" height="1000" fill="url(#glow)" />
-    <g fill="none" stroke="#1f4a4f" stroke-opacity="0.18">${rings}</g>
-    <text x="96" y="900" font-family="Georgia, serif" font-size="44" letter-spacing="8" fill="#1f4a4f" fill-opacity="0.6">SAMPLE IMAGE</text>
+    <g fill="none" stroke="#d4af5f" stroke-opacity="0.3">${rings}</g>
+    <text x="96" y="900" font-family="Georgia, serif" font-size="44" letter-spacing="8" fill="#d4af5f" fill-opacity="0.75">SAMPLE IMAGE</text>
   </svg>`;
 
   const name = `${randomUUID()}.webp`;
@@ -64,7 +64,7 @@ const sampleProjects = async () => [
     description: `${paragraph}\n\n${paragraph}\n\nA closing paragraph for the sample project.`,
     role: "Sample role",
     date: new Date("2025-09-01"),
-    coverImage: await sampleImage("#30454a"),
+    coverImage: await sampleImage("#4a3a1e"),
     link: "https://example.com",
     featured: true,
     published: true,
@@ -77,7 +77,7 @@ const sampleProjects = async () => [
     description: `${paragraph}\n\n${paragraph}`,
     role: "Sample role",
     date: new Date("2024-11-01"),
-    coverImage: await sampleImage("#2b3a4f"),
+    coverImage: await sampleImage("#3a2e1a"),
     featured: true,
     published: true,
     order: 2,
@@ -99,7 +99,7 @@ const sampleProjects = async () => [
     summary: "Sample project that is published but not featured, so it appears only on the projects page.",
     description: paragraph,
     date: new Date("2023-06-01"),
-    coverImage: await sampleImage("#4a3a30"),
+    coverImage: await sampleImage("#52401f"),
     published: true,
     order: 4,
   },
@@ -128,8 +128,8 @@ const sampleArticles = async () => [
     title: "Leading Through Change",
     slug: "sample-leading-through-change",
     excerpt: "Sample article. The excerpt appears in article lists and as the page's search description.",
-    body: await articleBody("#30454a"),
-    coverImage: await sampleImage("#2f4a3f"),
+    body: await articleBody("#4a3a1e"),
+    coverImage: await sampleImage("#40331c"),
     published: true,
     publishedAt: new Date("2026-12-15"),
   },
@@ -137,7 +137,7 @@ const sampleArticles = async () => [
     title: "Technology as a Business Partner",
     slug: "sample-technology-business-partner",
     excerpt: "Sample article without a cover image, to show the list layout without a thumbnail.",
-    body: await articleBody("#2b3a4f"),
+    body: await articleBody("#3a2e1a"),
     published: true,
     publishedAt: new Date("2026-10-02"),
   },
@@ -145,8 +145,8 @@ const sampleArticles = async () => [
     title: "Building Teams That Last",
     slug: "sample-building-teams",
     excerpt: "Sample article with an older publication date, as an imported LinkedIn post would have.",
-    body: await articleBody("#4a3a30"),
-    coverImage: await sampleImage("#3a3f2f"),
+    body: await articleBody("#52401f"),
+    coverImage: await sampleImage("#4d3c22"),
     published: true,
     publishedAt: new Date("2025-04-20"),
   },

@@ -2,6 +2,7 @@ import express from "express";
 import authRoutes from "./route/auth.route.js";
 import blogRoutes from "./route/blog.route.js";
 import projectRoutes from "./route/project.route.js";
+import siteRoutes from "./route/site.route.js";
 import uploadRoutes from "./route/upload.route.js";
 import { uploadDir } from "./controller/upload.controller.js";
 
@@ -27,6 +28,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/uploads", uploadRoutes);
 app.use("/api", projectRoutes);
 app.use("/api", blogRoutes);
+app.use("/api", siteRoutes);
 
 app.use("/api", (req, res) => {
   res.status(404).json({ message: "Not found" });

@@ -27,7 +27,8 @@ Production will use MongoDB on the existing VPS. **Don't install or run MongoDB 
 - Create files only when implementing their functionality.
 - Avoid without discussion: TypeScript, Redux, Zustand, Axios, TanStack Query, UI libraries, Next.js,
   Docker, RBAC, a separate admin app, extra collections (categories, tags, media, settings and similar).
-- The hero is **frontend-only** by decision. Don't add a hero model, API or CMS.
+- The hero **text** is frontend-only. Only the hero **portrait** is managed (decided 2027-01-02), via one `site`
+  document (see Site settings below). Don't add more collections for hero content without discussion.
 - Media storage is decided: **files on the VPS**, processed with `sharp` (see Uploads below). No Cloudinary,
   no multer.
 
@@ -40,7 +41,7 @@ Production will use MongoDB on the existing VPS. **Don't install or run MongoDB 
 │   └── src/
 │       ├── app.js             json middleware, route mounting, /api 404, error handler
 │       ├── db/db.js           connectDB(); no try/catch by design (server.js handles it)
-│       ├── model/             <entity>.model.js, default export (user, project, blogs)
+│       ├── model/             <entity>.model.js, default export (user, project, blogs, site)
 │       ├── controller/        <entity>.controller.js, named exports
 │       ├── route/             <entity>.route.js, default export Router
 │       ├── middleware/        auth.middleware.js (protect, loginLimiter)
@@ -50,14 +51,14 @@ Production will use MongoDB on the existing VPS. **Don't install or run MongoDB 
     ├── main.jsx               StrictMode + BrowserRouter
     ├── App.jsx                all routes; imports App.css
     ├── api.js                 fetch wrapper: JSON body, throws Error with .status
-    ├── index.css              reset + theme tokens (--paper, --ink, --accent, --gold...); light for the public site
+    ├── index.css              @font-face, theme tokens (--paper, --ink, --gold, --shadow...), reset
     ├── App.css                all component styles, grouped by /* Section */ comments
     ├── format.js              formatDate (en-GB, UTC)
     ├── components/            Navbar, HeroSection, About, Projects, Blogs, Footer (public pages only), ImageField,
     │                          RichTextEditor (TipTap)
     ├── pages/                 HomePage, ProjectsPage, ProjectDetails (+ ProjectView), BlogPage, BlogDetails (+ BlogView),
-    │                          NotFoundPage, admin/ (Login, ManageProjects, ManageBlogs (lazy), Settings)
-    └── layouts/               AdminLayout (auth guard via /api/auth/me)
+    │                          NotFoundPage, admin/ (Login, ManageHomepage, ManageProjects, ManageBlogs (lazy), Settings)
+    └── layouts/               AdminLayout (auth guard via /api/auth/me; CMS sidebar menu, a drawer under 900px)
 ```
 
 Keep the backend folder names **singular** (`model`, `controller`, `route`, `middleware`) and keep `db/`
@@ -129,6 +130,16 @@ From `frontend/`:
   list sorts by it.
 - `ManageBlogs` is loaded with `React.lazy`, so TipTap (~130 kB gz) stays out of the public bundle (about 87 kB gz).
 
+## Site settings
+
+- `site.model.js` is a **single document** (`Site.findOne()`, created on first save) with `heroImage`
+  (`https://` or `/uploads/`, empty = use the built-in `/portrait_image.jpeg`).
+- `GET /api/site` (public) returns `{ heroImage }` only; `PATCH /api/site` (protected) allowlists `heroImage`.
+- Admin: `/admin/homepage` (ManageHomepage). `HeroSection` exports `defaultPortrait` and falls back to it when
+  nothing is set or the request fails.
+- `removeUnusedUploads` also checks `Site.heroImage`, so a file shared with a project or article is never deleted
+  while it is the hero image.
+
 ## API conventions
 
 - Responses are plain objects or arrays, no wrappers. Errors are `{ message }`.
@@ -142,14 +153,17 @@ From `frontend/`:
 - Components are **named** exports; `App` is the only default export. Use `react-router`, not `react-router-dom`.
 - Data fetching uses `api()` in `useEffect` with an `AbortController` cleanup. No data libraries.
 - Static assets are referenced from `frontend/public/` by root path (`/file.jpg`).
-- Design language (public): **light editorial**. Ivory paper, charcoal ink, deep teal `--accent` for buttons and
-  links, muted gold `--gold` for hairlines only (use `--gold-text` for gold text: contrast). Georgia serif for
-  headings and long-form text, system sans for UI. Normal letter-spacing on headings; no gold full stops after
-  headings (only the "AJ." logo keeps one) and no corner brackets. Shared: `.eyebrow`, `.primary`,
-  `.secondary`, `.section-head`. Sections use `padding-inline: var(--inline)` for full-width bands with a
-  `--container` content width.
-- Colours always come from the tokens. `.admin` redefines them to the original dark theme, and `.admin-preview`
-  resets them to light, so shared classes (`.primary`, `.article-body`, previews) work in both.
+- Design language: **black and gold**, shared by the public site and the admin. Near-black `--paper`, warm
+  white `--ink`, gold `--gold` / `--gold-gradient`. Headings in **Playfair Display**, body and UI in **Inter**
+  (self-hosted Latin subsets in `frontend/public/fonts/`, OFL licences alongside; don't add a font CDN).
+  Cards (`--surface`) use `--shadow` / `--shadow-hover` instead of divider lines; avoid decorative hairlines.
+  Shared: `.eyebrow`, `.primary` (gold gradient, light sweep), `.secondary` (outline that fills gold),
+  `.section-head`, `.gold-text`. Sections use `padding-inline: var(--inline)` for full-width bands.
+- Colours always come from the tokens in `index.css`.
+- Motion: hero and detail pages animate in on load; `.section-head`, `.about-grid`, highlight cards,
+  project cards and article rows rise in with CSS scroll timelines (`@supports (animation-timeline: view())`,
+  so unsupported browsers simply show them). Load/scroll animations use the `translate` property so hover
+  `transform`s still work. The global reduced-motion rule turns all of it off.
 - Style `h1` per section (`.hero h1`, `.section-head h1`...), never globally. CSS is written readable.
 - Accessibility: one `<main>` per page, decorative elements `aria-hidden`, reduced-motion handling kept.
   The client's name, title and portrait are real. Don't invent copy; use marked placeholders.

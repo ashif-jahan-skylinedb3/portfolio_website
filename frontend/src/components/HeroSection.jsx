@@ -1,10 +1,25 @@
+import { useEffect, useState } from "react";
+import { api } from "../api";
 import { linkedin, Navbar } from "./Navbar";
 
-// Set these to local public asset paths when approved client media is available.
-const portrait = "/portrait_image.jpeg";
+// Built-in portrait, shown until one is set in Admin → Homepage (or if the request fails)
+export const defaultPortrait = "/portrait_image.jpeg";
+// Optional background video: a local public asset path, once approved media is available
 const video = "";
 
 export const HeroSection = () => {
+  const [portrait, setPortrait] = useState(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    api("/api/site", { signal: controller.signal })
+      .then((site) => setPortrait(site.heroImage || defaultPortrait))
+      .catch((err) => {
+        if (err.name !== "AbortError") setPortrait(defaultPortrait);
+      });
+    return () => controller.abort();
+  }, []);
+
   return (
     <section className="hero" id="home">
       {video && (
@@ -21,16 +36,14 @@ export const HeroSection = () => {
       <Navbar />
       <section className="hero-inner" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">
-            <span /> EXECUTIVE PROFILE
-          </p>
+          <p className="eyebrow">EXECUTIVE PROFILE</p>
           <h1 id="hero-title">
             Ashif
             <br />
-            Jahan
+            <span className="gold-text">Jahan</span>
           </h1>
           <p className="designation">
-            MBA <span /> Owner &amp; CEO, SkylineDB3
+            MBA <span aria-hidden="true" /> Owner &amp; CEO, SkylineDB3
           </p>
           <p className="headline">
             Leadership with perspective.
@@ -58,13 +71,7 @@ export const HeroSection = () => {
 
         <div className="visual">
           <div className="visual-frame">
-            {portrait ? (
-              <img className="portrait" src={portrait} alt="Ashif Jahan" />
-            ) : (
-              <div className="monogram" aria-hidden="true">
-                AJ<span>.</span>
-              </div>
-            )}
+            {portrait && <img className="portrait" src={portrait} alt="Ashif Jahan" />}
           </div>
 
           <div className="visual-caption"></div>
