@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import Project from "../model/project.model.js";
+import { removeUpload } from "./upload.controller.js";
 
 const editableFields = [
   "title",
@@ -23,6 +24,10 @@ const pickEditable = (body = {}) =>
   );
 
 const sortOrder = { order: 1, date: -1, createdAt: -1 };
+
+const removeUnusedCover = async (url) => {
+  if (url && !(await Project.exists({ coverImage: url }))) await removeUpload(url);
+};
 
 export const getProjects = async (req, res) => {
   const filter = { published: true };
@@ -62,8 +67,11 @@ export const updateProject = async (req, res) => {
   const project = await Project.findById(req.params.id);
   if (!project) return res.status(404).json({ message: "Project not found" });
 
+  const previousCover = project.coverImage;
   project.set(pickEditable(req.body));
   await project.save();
+
+  if (previousCover !== project.coverImage) await removeUnusedCover(previousCover);
   res.json(project);
 };
 
@@ -75,5 +83,6 @@ export const deleteProject = async (req, res) => {
   const project = await Project.findByIdAndDelete(req.params.id);
   if (!project) return res.status(404).json({ message: "Project not found" });
 
+  await removeUnusedCover(project.coverImage);
   res.status(204).end();
 };

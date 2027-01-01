@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../../api";
 
@@ -6,6 +6,12 @@ export const Login = () => {
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    api("/api/auth/me")
+      .then(() => navigate("/admin/projects", { replace: true }))
+      .catch(() => {});
+  }, [navigate]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();

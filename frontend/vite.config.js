@@ -6,6 +6,9 @@ export default defineConfig({
   plugins: [react()],
   server: {
     // Must match PORT in the root .env
-    proxy: { '/api': 'http://localhost:6969' },
+    proxy: {
+      '/api': 'http://localhost:6969',
+      '/uploads': 'http://localhost:6969',
+    },
   },
 })

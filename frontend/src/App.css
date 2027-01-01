@@ -327,3 +327,31 @@
 .login form {
   width: min(100%, 380px);
 }
+.admin-success {
+  color: #8fd1a8;
+}
+.admin-upload {
+  display: grid;
+  gap: 10px;
+}
+.admin-upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-thumb {
+  width: 96px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid #ffffff2a;
+}
+.admin-settings {
+  display: grid;
+  gap: 48px;
+  max-width: 560px;
+}
+.admin-settings h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}

@@ -1,6 +1,8 @@
 import express from "express";
 import authRoutes from "./route/auth.route.js";
 import projectRoutes from "./route/project.route.js";
+import uploadRoutes from "./route/upload.route.js";
+import { uploadDir } from "./controller/upload.controller.js";
 
 const app = express();
 
@@ -10,7 +12,18 @@ app.get("/", (req, res) => {
   res.send("server running");
 });
 
+app.use(
+  "/uploads",
+  express.static(uploadDir, {
+    index: false,
+    immutable: true,
+    maxAge: "1y",
+    setHeaders: (res) => res.set("X-Content-Type-Options", "nosniff"),
+  }),
+);
+
 app.use("/api/auth", authRoutes);
+app.use("/api/uploads", uploadRoutes);
 app.use("/api", projectRoutes);
 
 app.use("/api", (req, res) => {

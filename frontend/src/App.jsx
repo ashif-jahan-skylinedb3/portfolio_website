@@ -6,6 +6,7 @@ import { ProjectDetails } from "./pages/ProjectDetails";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { Login } from "./pages/admin/Login";
 import { ManageProjects } from "./pages/admin/ManageProjects";
+import { Settings } from "./pages/admin/Settings";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<Navigate to="projects" replace />} />
         <Route path="projects" element={<ManageProjects />} />
+        <Route path="settings" element={<Settings />} />
       </Route>
     </Routes>
   );

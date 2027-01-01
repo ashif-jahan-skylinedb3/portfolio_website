@@ -10,7 +10,7 @@ It's a standalone app, not part of the SkylineDB3 CRM. There is one administrato
 | Part | Stack | Location |
 |---|---|---|
 | Frontend | React 19, Vite 8, React Router 8 (`react-router` package), plain CSS, native `fetch`, Oxlint | `frontend/` (own `package.json`) |
-| Backend | Node 24, Express 5, Mongoose 9, bcrypt, jsonwebtoken (HTTP-only cookie auth), dotenv, nodemon | `backend/` (deps in the **root** `package.json`) |
+| Backend | Node 24, Express 5, Mongoose 9, bcrypt, jsonwebtoken (HTTP-only cookie auth), sharp (images), dotenv, nodemon | `backend/` (deps in the **root** `package.json`) |
 
 Both use ES modules. It's JavaScript only, with no TypeScript. The development database is MongoDB Atlas.
 Production will use MongoDB on the existing VPS. **Don't install or run MongoDB locally.**
@@ -28,8 +28,8 @@ Production will use MongoDB on the existing VPS. **Don't install or run MongoDB 
 - Avoid without discussion: TypeScript, Redux, Zustand, Axios, TanStack Query, UI libraries, Next.js,
   Docker, RBAC, a separate admin app, extra collections (categories, tags, media, settings and similar).
 - The hero is **frontend-only** by decision. Don't add a hero model, API or CMS.
-- Media storage (Cloudinary or the VPS) is **not decided**. Don't add upload dependencies until it's discussed.
-  Image fields hold a URL or a `/path` for now.
+- Media storage is decided: **files on the VPS**, processed with `sharp` (see Uploads below). No Cloudinary,
+  no multer.
 
 ## Layout
 
@@ -44,6 +44,7 @@ Production will use MongoDB on the existing VPS. **Don't install or run MongoDB 
 │       ├── controller/        <entity>.controller.js, named exports
 │       ├── route/             <entity>.route.js, default export Router
 │       ├── middleware/        auth.middleware.js (protect, loginLimiter)
+│       ├── (root) uploads/    processed images, git-ignored, served at /uploads
 │       └── scripts/           seedAdmin.js
 └── frontend/src/
     ├── main.jsx               StrictMode + BrowserRouter
@@ -52,7 +53,7 @@ Production will use MongoDB on the existing VPS. **Don't install or run MongoDB 
     ├── index.css              global reset/theme, --gold
     ├── App.css                all component styles, grouped by /* Section */ comments
     ├── components/            Navbar, HeroSection, Projects
-    ├── pages/                 HomePage, ProjectsPage, ProjectDetails (+ ProjectView), admin/
+    ├── pages/                 HomePage, ProjectsPage, ProjectDetails (+ ProjectView), admin/ (Login, ManageProjects, Settings)
     └── layouts/               AdminLayout (auth guard via /api/auth/me)
 ```
 
@@ -74,7 +75,7 @@ export ADMIN_NAME ADMIN_EMAIL ADMIN_PASSWORD; npm run seed:admin; unset ADMIN_NA
 ```
 
 From `frontend/`:
-- `npm run dev`: Vite, proxying `/api` to `localhost:6969`
+- `npm run dev`: Vite, proxying `/api` and `/uploads` to `localhost:6969`
 - `npm run lint`
 - `npm run build`
 
@@ -99,6 +100,16 @@ From `frontend/`:
 - Passwords must be 12+ characters and ≤72 bytes (bcrypt's limit). Hashing happens in the `pre("save")` hook.
   Always change a password with `user.save()`, never with query updates.
 - Admin routes are guarded on the server. The `AdminLayout` redirect is only for UX.
+
+## Uploads
+
+- `POST /api/uploads` (protected) takes a raw image body (`Content-Type: image/*`, at most 10 MB via `express.raw`)
+  and returns `{ url }`. `api()` sends a `File` or `Blob` body as-is.
+- sharp validates the real format (jpeg/png/webp), then rotates, fits within 2000px, converts to WebP and
+  strips metadata. Files are saved as `uploads/<uuid>.webp`.
+- Cleanup: `removeUpload(url)` only acts on `/uploads/...` and uses `path.basename`, so it can't traverse.
+  Callers check that no document still references the file first (`removeUnusedCover` in the project controller).
+  Blogs must do the same.
 
 ## API conventions
 

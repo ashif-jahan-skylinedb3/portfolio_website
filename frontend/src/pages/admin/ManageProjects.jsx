@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../../api";
 import { ProjectView } from "../ProjectDetails";
@@ -23,7 +23,9 @@ export const ManageProjects = () => {
   const [form, setForm] = useState(null);
   const [preview, setPreview] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
+  const fileInput = useRef(null);
 
   const handleError = useCallback(
     (err) => {
@@ -51,6 +53,23 @@ export const ManageProjects = () => {
   const update = (event) => {
     const { name, type, value, checked } = event.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+  };
+
+  const upload = async (event) => {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) return setError("Image must be 10 MB or smaller.");
+
+    setError("");
+    setUploading(true);
+    try {
+      const { url } = await api("/api/uploads", { method: "POST", body: file });
+      setForm((current) => ({ ...current, coverImage: url }));
+    } catch (err) {
+      handleError(err);
+    }
+    setUploading(false);
   };
 
   const save = async (event) => {
@@ -136,10 +155,24 @@ export const ManageProjects = () => {
                 <input type="number" name="order" value={form.order} onChange={update} required />
               </label>
             </div>
-            <label>
-              Cover image URL
-              <input name="coverImage" value={form.coverImage} onChange={update} placeholder="https://… or /images/…" />
-            </label>
+            <div className="admin-upload">
+              <label>
+                Cover image <small>Upload a JPEG, PNG or WebP (max 10 MB, resized automatically) or paste a URL.</small>
+                <input name="coverImage" value={form.coverImage} onChange={update} placeholder="https://… or /uploads/…" />
+              </label>
+              <div className="admin-upload-actions">
+                {form.coverImage && <img className="admin-thumb" src={form.coverImage} alt="" />}
+                <button type="button" onClick={() => fileInput.current.click()} disabled={uploading}>
+                  {uploading ? "Uploading…" : "Upload image"}
+                </button>
+                {form.coverImage && (
+                  <button type="button" onClick={() => setForm({ ...form, coverImage: "" })}>
+                    Remove
+                  </button>
+                )}
+                <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} hidden />
+              </div>
+            </div>
             <label>
               External link
               <input type="url" name="link" value={form.link} onChange={update} placeholder="https://…" />
@@ -153,7 +186,7 @@ export const ManageProjects = () => {
               Published (visible to the public)
             </label>
             <div className="admin-actions">
-              <button className="primary" disabled={saving}>
+              <button className="primary" disabled={saving || uploading}>
                 {saving ? "Saving…" : "Save"}
               </button>
               <button type="button" onClick={() => setForm(null)}>

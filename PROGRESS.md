@@ -1,6 +1,7 @@
 # PROGRESS.md
 
-Last updated **2027-01-02**. Base commit `f5dc174`; everything below since then is **uncommitted**.
+Last updated **2027-01-02**. Auth and projects were committed in `54b673d` and `ecaf1a1` (not yet pushed).
+Image uploads and the Settings page are **uncommitted**.
 The roadmap follows the project handoff.
 
 ## Phase 0: Foundation
@@ -25,7 +26,8 @@ The roadmap follows the project handoff.
 - [x] Admin login page (`/admin/login`) and protected `AdminLayout`
 - [x] Tested: 54 API checks against a throwaway Atlas DB, all passing
 - [ ] **Seed the real administrator** (see the command in CLAUDE.md; to be run by you)
-- [ ] Admin Settings page (account + password UI). The APIs exist; the UI is not built.
+- [x] Admin Settings page (`/admin/settings`): update name and email, change password (with a confirmation field)
+- [x] The login page redirects to the admin when already signed in
 
 ## Phase 2: Public frontend and hero
 
@@ -53,8 +55,14 @@ The roadmap follows the project handoff.
       - list with Draft/Published and Featured badges
       - create/edit form with a live preview of unsaved changes
       - publish/unpublish toggle, and delete with confirmation
-- [x] Tested in headless Chrome at desktop and 390px widths: 23 end-to-end checks passing
-- [ ] Image uploads: blocked on the media storage decision. For now, paste a URL or a `/public` path.
+- [x] Image uploads (decision: **VPS storage + sharp**):
+      - `POST /api/uploads` (protected), with a raw image body up to 10 MB
+      - sharp checks the real format (JPEG/PNG/WebP only; SVG is rejected), rotates by EXIF orientation,
+        fits within 2000px, re-encodes as WebP and strips metadata
+      - saved as `uploads/<uuid>.webp` and served at `/uploads` with immutable caching
+      - the old cover is deleted when replaced or when its project is deleted, unless another project uses it
+- [x] Tests: 68 API checks and 31 headless-Chrome end-to-end checks passing
+      (desktop and 390px, including upload and Settings)
 - [ ] Real project content from the client
 
 ## Phase 4: Blogs (next)
@@ -76,3 +84,7 @@ Additional sections (to be discussed), then production: Nginx + HTTPS, Express s
 - Login rate limiting is in memory, so it resets on restart. Fine for a single instance.
 - `blogs.model.js` still uses `new mongoose.model`. It will be cleaned up when blogs are implemented.
 - Dead CSS: `.frame-label` and `.frame-bottom` (refinement pass).
+- Uploads that are never saved, because the form was cancelled after uploading, stay on disk as orphans. A
+  cleanup script (files not referenced by any project or blog) can be added with blogs.
+- Production: Nginx should serve `/uploads` directly, and the `uploads/` folder must be included in VPS
+  backups alongside MongoDB.
