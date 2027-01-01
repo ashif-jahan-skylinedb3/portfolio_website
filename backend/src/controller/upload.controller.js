@@ -3,6 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import Blog from "../model/blogs.model.js";
+import Project from "../model/project.model.js";
 
 export const uploadDir = fileURLToPath(new URL("../../../uploads", import.meta.url));
 
@@ -36,7 +38,16 @@ export const uploadImage = async (req, res) => {
   res.status(201).json({ url: `/uploads/${name}` });
 };
 
-export const removeUpload = async (url) => {
-  if (!url?.startsWith("/uploads/")) return;
-  await fs.rm(path.join(uploadDir, path.basename(url)), { force: true });
+export const uploadsIn = (html = "") => html.match(/\/uploads\/[\w-]+\.webp/g) ?? [];
+
+export const removeUnusedUploads = async (urls) => {
+  for (const url of new Set(urls)) {
+    if (!url?.startsWith("/uploads/")) continue;
+
+    const pattern = url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const inUse =
+      (await Project.exists({ coverImage: url })) ||
+      (await Blog.exists({ $or: [{ coverImage: url }, { body: { $regex: pattern } }] }));
+    if (!inUse) await fs.rm(path.join(uploadDir, path.basename(url)), { force: true });
+  }
 };

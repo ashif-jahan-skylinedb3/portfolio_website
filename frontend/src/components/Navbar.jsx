@@ -16,6 +16,7 @@ export const Navbar = () => {
           Home
         </NavLink>
         <NavLink to="/projects">Projects</NavLink>
+        <NavLink to="/blog">Articles</NavLink>
         <a href={linkedin} target="_blank" rel="noreferrer">
           Connect <span aria-hidden="true">↗</span>
         </a>

@@ -9,17 +9,17 @@ export const Projects = ({ featured = false }) => {
 
   useEffect(() => {
     const controller = new AbortController();
-    api(`/api/projects${featured ? "?featured=true" : ""}`, {
-      signal: controller.signal,
-    })
+    api("/api/projects", { signal: controller.signal })
       .then(setProjects)
       .catch((err) => {
         if (err.name !== "AbortError") setError("Projects could not be loaded.");
       });
     return () => controller.abort();
-  }, [featured]);
+  }, []);
 
-  if (featured && !projects?.length) return null;
+  // Homepage: featured projects, or the latest three until some are featured
+  const highlighted = projects?.filter((project) => project.featured);
+  const shown = featured && projects ? (highlighted.length ? highlighted : projects.slice(0, 3)) : projects;
 
   return (
     <section className="projects" id="projects" aria-labelledby="projects-title">
@@ -32,10 +32,12 @@ export const Projects = ({ featured = false }) => {
 
       {!projects && !error && <p className="status">Loading projects…</p>}
       {error && <p className="status">{error}</p>}
-      {projects?.length === 0 && <p className="status">No projects published yet.</p>}
+      {shown?.length === 0 && (
+        <p className="status">{featured ? "Projects will be showcased here soon." : "No projects published yet."}</p>
+      )}
 
       <div className="project-grid">
-        {projects?.map((project) => (
+        {shown?.map((project) => (
           <Link className="project-card" to={`/projects/${project.slug}`} key={project._id}>
             <div className="project-media">
               {project.coverImage ? (
@@ -60,7 +62,7 @@ export const Projects = ({ featured = false }) => {
         ))}
       </div>
 
-      {featured && (
+      {featured && projects?.length > 0 && (
         <Link className="secondary" to="/projects">
           View all projects <span aria-hidden="true">→</span>
         </Link>

@@ -9,8 +9,8 @@ It's a standalone app, not part of the SkylineDB3 CRM. There is one administrato
 
 | Part | Stack | Location |
 |---|---|---|
-| Frontend | React 19, Vite 8, React Router 8 (`react-router` package), plain CSS, native `fetch`, Oxlint | `frontend/` (own `package.json`) |
-| Backend | Node 24, Express 5, Mongoose 9, bcrypt, jsonwebtoken (HTTP-only cookie auth), sharp (images), dotenv, nodemon | `backend/` (deps in the **root** `package.json`) |
+| Frontend | React 19, Vite 8, React Router 8 (`react-router` package), plain CSS, native `fetch`, TipTap 3 (admin editor, lazy-loaded), Oxlint | `frontend/` (own `package.json`) |
+| Backend | Node 24, Express 5, Mongoose 9, bcrypt, jsonwebtoken (HTTP-only cookie auth), sharp (images), sanitize-html (article HTML), dotenv, nodemon | `backend/` (deps in the **root** `package.json`) |
 
 Both use ES modules. It's JavaScript only, with no TypeScript. The development database is MongoDB Atlas.
 Production will use MongoDB on the existing VPS. **Don't install or run MongoDB locally.**
@@ -52,8 +52,11 @@ Production will use MongoDB on the existing VPS. **Don't install or run MongoDB 
     ├── api.js                 fetch wrapper: JSON body, throws Error with .status
     ├── index.css              global reset/theme, --gold
     ├── App.css                all component styles, grouped by /* Section */ comments
-    ├── components/            Navbar, HeroSection, Projects
-    ├── pages/                 HomePage, ProjectsPage, ProjectDetails (+ ProjectView), admin/ (Login, ManageProjects, Settings)
+    ├── format.js              formatDate (en-GB, UTC)
+    ├── components/            Navbar, HeroSection, Projects, Blogs, Footer (public pages only), ImageField,
+    │                          RichTextEditor (TipTap)
+    ├── pages/                 HomePage, ProjectsPage, ProjectDetails (+ ProjectView), BlogPage, BlogDetails (+ BlogView),
+    │                          NotFoundPage, admin/ (Login, ManageProjects, ManageBlogs (lazy), Settings)
     └── layouts/               AdminLayout (auth guard via /api/auth/me)
 ```
 
@@ -67,6 +70,8 @@ From the repo root (backend):
 - `npm start`
 - `npm run seed:admin`: create the single admin (refuses if one exists)
 - `npm run seed:admin -- --reset-password`: reset the password and revoke all sessions (server shell access only)
+- `npm run seed:demo`: **development only**. Replaces sample projects and articles (slugs `sample-*`, with generated
+  images). Needs the admin to exist first. `npm run seed:demo -- --remove` deletes all of it.
 
 Admin credentials are passed as environment variables for one run and never stored in `.env`:
 ```sh
@@ -111,6 +116,19 @@ From `frontend/`:
   Callers check that no document still references the file first (`removeUnusedCover` in the project controller).
   Blogs must do the same.
 
+## Blog
+
+- `blogs.model.js` cleans `body` with sanitize-html in a **schema setter**, so every write path is cleaned.
+  - allowed tags: p, h2, h3, strong, em, u, s, a, ul, ol, li, blockquote, code, pre, hr, br, img
+  - links: http, https or mailto, always `target="_blank" rel="noopener noreferrer"`
+  - images: `https://` or `/uploads/` only
+  - anything else (scripts, event handlers, styles, iframes, svg) is removed
+- The public page renders the stored HTML with `dangerouslySetInnerHTML`. That is only safe because of the setter:
+  never bypass it (e.g. with `updateOne` on `body`).
+- `publishedAt` is set on first publish and never moved by edits. It's editable for imported articles. The public
+  list sorts by it.
+- `ManageBlogs` is loaded with `React.lazy`, so TipTap (~130 kB gz) stays out of the public bundle (about 87 kB gz).
+
 ## API conventions
 
 - Responses are plain objects or arrays, no wrappers. Errors are `{ message }`.
@@ -136,5 +154,7 @@ From `frontend/`:
   or a heavy import).
 - backend: `node --check` on changed files. Exercise endpoints against a **throwaway** database
   (a different db name on the same Atlas URI), never the real `portfolio` database.
+- The developer usually has their own servers on **5173 and 6969**. Test stacks must use other ports
+  (e.g. backend 7969, Vite 5199 with a proxy override), or they will talk to the real database.
 - CSS `{` and `}` stay balanced.
 - Update `PROGRESS.md` when a milestone is finished.

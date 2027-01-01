@@ -27,6 +27,7 @@ export const AdminLayout = () => {
         </strong>
         <nav aria-label="Admin navigation">
           <NavLink to="/admin/projects">Projects</NavLink>
+          <NavLink to="/admin/blogs">Articles</NavLink>
           <NavLink to="/admin/settings">Settings</NavLink>
           <Link to="/" target="_blank">
             View site ↗

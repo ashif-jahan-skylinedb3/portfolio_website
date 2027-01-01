@@ -15,3 +15,9 @@ export const api = async (url, { method = "GET", body, signal } = {}) => {
   }
   return data;
 };
+
+export const uploadImage = async (file) => {
+  if (file.size > 10 * 1024 * 1024) throw new Error("Image must be 10 MB or smaller.");
+  const { url } = await api("/api/uploads", { method: "POST", body: file });
+  return url;
+};

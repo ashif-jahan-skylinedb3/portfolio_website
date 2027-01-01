@@ -51,7 +51,7 @@ export const HeroSection = () => {
             >
               Connect on LinkedIn <span aria-hidden="true">↗</span>
             </a>
-            <a className="secondary" href="#profile">
+            <a className="secondary" href="#projects">
               Discover more <span aria-hidden="true">↓</span>
             </a>
           </div>

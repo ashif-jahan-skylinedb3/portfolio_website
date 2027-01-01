@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../../api";
+import { ImageField } from "../../components/ImageField";
 import { ProjectView } from "../ProjectDetails";
 
 const emptyProject = {
@@ -25,7 +26,6 @@ export const ManageProjects = () => {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
-  const fileInput = useRef(null);
 
   const handleError = useCallback(
     (err) => {
@@ -53,23 +53,6 @@ export const ManageProjects = () => {
   const update = (event) => {
     const { name, type, value, checked } = event.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
-  };
-
-  const upload = async (event) => {
-    const file = event.target.files[0];
-    event.target.value = "";
-    if (!file) return;
-    if (file.size > 10 * 1024 * 1024) return setError("Image must be 10 MB or smaller.");
-
-    setError("");
-    setUploading(true);
-    try {
-      const { url } = await api("/api/uploads", { method: "POST", body: file });
-      setForm((current) => ({ ...current, coverImage: url }));
-    } catch (err) {
-      handleError(err);
-    }
-    setUploading(false);
   };
 
   const save = async (event) => {
@@ -155,24 +138,14 @@ export const ManageProjects = () => {
                 <input type="number" name="order" value={form.order} onChange={update} required />
               </label>
             </div>
-            <div className="admin-upload">
-              <label>
-                Cover image <small>Upload a JPEG, PNG or WebP (max 10 MB, resized automatically) or paste a URL.</small>
-                <input name="coverImage" value={form.coverImage} onChange={update} placeholder="https://… or /uploads/…" />
-              </label>
-              <div className="admin-upload-actions">
-                {form.coverImage && <img className="admin-thumb" src={form.coverImage} alt="" />}
-                <button type="button" onClick={() => fileInput.current.click()} disabled={uploading}>
-                  {uploading ? "Uploading…" : "Upload image"}
-                </button>
-                {form.coverImage && (
-                  <button type="button" onClick={() => setForm({ ...form, coverImage: "" })}>
-                    Remove
-                  </button>
-                )}
-                <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} hidden />
-              </div>
-            </div>
+            <ImageField
+              label="Cover image"
+              value={form.coverImage}
+              onChange={(coverImage) => setForm((current) => current && { ...current, coverImage })}
+              onError={handleError}
+              uploading={uploading}
+              setUploading={setUploading}
+            />
             <label>
               External link
               <input type="url" name="link" value={form.link} onChange={update} placeholder="https://…" />

@@ -70,13 +70,24 @@ The roadmap follows the project handoff.
 - [ ] Real project content from the client
 - [ ] Later (performance): a smaller card-size image variant. Cards currently load the 2000px cover.
 
-## Phase 4: Blogs (next)
+## Phase 4: Blogs
 
-- [ ] Finalize the blog schema (`blogs.model.js` is still the preliminary version): status, a `publishedAt`
-      used for sorting (not `updatedAt`), slug, excerpt, cover image
-- [ ] Choose a rich-text editor and a sanitization approach (to prevent stored XSS). Needs discussion because
-      it likely means adding dependencies.
-- [ ] APIs, admin management, public `/blog` and `/blog/:slug`, image uploads
+- [x] Decisions: **TipTap** editor (lazy-loaded admin chunk), **sanitize-html** on the server, no category or tags
+- [x] Schema: title, slug, excerpt, body (sanitized HTML), coverImage, author (from session), published,
+      publishedAt (set on first publish, editable, never moved by edits)
+- [x] APIs: `GET /api/blogs[?limit=n]`, `GET /api/blogs/:slug` (published only, author name only),
+      `GET /api/admin/blogs`, `POST /api/blogs`, `PATCH` and `DELETE /api/blogs/:id`
+- [x] Inline and cover images use `/api/uploads`. Images removed from an article are deleted unless another article
+      or project uses them.
+- [x] Admin `/admin/blogs`: TipTap toolbar (headings, bold, italic, underline, lists, quote, link, image with alt
+      text, undo/redo), preview, drafts, publish/unpublish, publication date
+- [x] Public: `/blog` editorial list and `/blog/:slug` article page
+- [x] Homepage: Projects (featured, or the latest 3 until some are featured) and Articles (latest 3). Both are always
+      shown, with "coming soon" text when empty. Hero "Discover more" scrolls to projects.
+- [x] Catch-all "Page not found" route
+- [x] Site footer on public pages (brand, title, links, LinkedIn, © year, discreet "Admin login" link)
+- [x] `npm run seed:demo`: sample content for development (removable with `-- --remove`)
+- [x] Tests: 89 API, 49 browser end-to-end (editor, articles, homepage) and 7 demo-seed checks, all passing
 
 ## Phase 5 and 6
 
