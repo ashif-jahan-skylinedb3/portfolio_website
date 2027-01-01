@@ -35,8 +35,9 @@ The roadmap follows the project handoff.
 - [x] Fixed: unclosed `@media(max-width:420px)` in `App.css`, and a nested `<main>`
 - [x] Header extracted into a shared `Navbar` (Home / Projects / Connect), used by the hero and inner pages
 - [x] Global `h1` rule scoped to `.hero h1`, and `--gold` moved to `:root`
-- [ ] Empty `.visual-caption` div (kept for the refinement pass); "Discover more" targets the hero footer
-- [ ] Favicon (the link gives a 404), page title ("frontend"), meta/OG tags
+- [ ] Empty `.visual-caption` div (kept for the refinement pass)
+- [x] Favicon (AJ. monogram: SVG, 32px PNG, Apple touch icon) and homepage tab title
+- [ ] Meta description and OG tags for link previews
 - [ ] Approved client copy and media; a higher-resolution portrait (the current one is 502×450)
 - [ ] Client feedback
 
