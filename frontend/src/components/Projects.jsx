@@ -30,13 +30,23 @@ export const Projects = ({ featured = false }) => {
         Projects &amp; ventures<span className="gold">.</span>
       </Heading>
 
+      {!projects && !error && <p className="status">Loading projects…</p>}
       {error && <p className="status">{error}</p>}
       {projects?.length === 0 && <p className="status">No projects published yet.</p>}
 
       <div className="project-grid">
         {projects?.map((project) => (
           <Link className="project-card" to={`/projects/${project.slug}`} key={project._id}>
-            {project.coverImage && <img src={project.coverImage} alt="" loading="lazy" />}
+            <div className="project-media">
+              {project.coverImage ? (
+                <img src={project.coverImage} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <span className="project-monogram" aria-hidden="true">
+                  {project.title.charAt(0)}
+                  <span>.</span>
+                </span>
+              )}
+            </div>
             <div className="project-card-body">
               <p className="project-meta">
                 {[project.role, project.date && new Date(project.date).getUTCFullYear()]

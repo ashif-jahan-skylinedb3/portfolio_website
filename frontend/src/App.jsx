@@ -1,7 +1,9 @@
 import "./App.css";
-import { Navigate, Route, Routes } from "react-router";
+import { useEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router";
 import { AdminLayout } from "./layouts/AdminLayout";
 import { HomePage } from "./pages/HomePage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProjectDetails } from "./pages/ProjectDetails";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { Login } from "./pages/admin/Login";
@@ -9,6 +11,12 @@ import { ManageProjects } from "./pages/admin/ManageProjects";
 import { Settings } from "./pages/admin/Settings";
 
 export default function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <Routes>
       <Route path={"/"} element={<HomePage />} />
@@ -20,6 +28,7 @@ export default function App() {
         <Route path="projects" element={<ManageProjects />} />
         <Route path="settings" element={<Settings />} />
       </Route>
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

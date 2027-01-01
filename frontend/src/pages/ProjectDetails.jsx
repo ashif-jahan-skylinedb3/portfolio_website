@@ -17,7 +17,11 @@ export const ProjectView = ({ project }) => {
       )}
       <h1>{project.title}</h1>
       {project.summary && <p className="lead">{project.summary}</p>}
-      {project.coverImage && <img className="project-cover" src={project.coverImage} alt="" />}
+      {project.coverImage && (
+        <div className="project-media project-cover">
+          <img src={project.coverImage} alt="" decoding="async" />
+        </div>
+      )}
       {project.description && (
         <div className="project-body">
           {project.description.split(/\n\s*\n/).map((paragraph, index) => (
@@ -56,8 +60,15 @@ export const ProjectDetails = () => {
       <Link className="back-link" to="/projects">
         ← All projects
       </Link>
+      {!project && !error && <p className="status">Loading…</p>}
       {error && <p className="status">{error}</p>}
-      {project && <ProjectView project={project} />}
+      {project && (
+        <>
+          <title>{`${project.title} — Ashif Jahan`}</title>
+          <meta name="description" content={project.summary} />
+          <ProjectView project={project} />
+        </>
+      )}
     </main>
   );
 };

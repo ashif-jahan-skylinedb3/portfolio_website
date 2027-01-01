@@ -63,7 +63,12 @@ The roadmap follows the project handoff.
       - the old cover is deleted when replaced or when its project is deleted, unless another project uses it
 - [x] Tests: 68 API checks and 31 headless-Chrome end-to-end checks passing
       (desktop and 390px, including upload and Settings)
+- [x] Frontend finish:
+      - cards without a cover show a framed monogram (hero style, gold corners); covers share the same frame
+      - loading states, and per-page `<title>` plus a meta description on project pages (React 19 native)
+      - scroll resets to the top on route change
 - [ ] Real project content from the client
+- [ ] Later (performance): a smaller card-size image variant. Cards currently load the 2000px cover.
 
 ## Phase 4: Blogs (next)
 
