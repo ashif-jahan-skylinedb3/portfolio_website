@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon ./backend/server.js",
-    "start": "node ./backend/server.js"
+    "start": "node ./backend/server.js",
+    "seed:admin": "node ./backend/src/scripts/seedAdmin.js"
   },
   "repository": {
     "type": "git",
