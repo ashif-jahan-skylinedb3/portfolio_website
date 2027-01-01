@@ -1,0 +1,60 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import { api } from "../api";
+
+export const Projects = ({ featured = false }) => {
+  const [projects, setProjects] = useState(null);
+  const [error, setError] = useState("");
+  const Heading = featured ? "h2" : "h1";
+
+  useEffect(() => {
+    const controller = new AbortController();
+    api(`/api/projects${featured ? "?featured=true" : ""}`, {
+      signal: controller.signal,
+    })
+      .then(setProjects)
+      .catch((err) => {
+        if (err.name !== "AbortError") setError("Projects could not be loaded.");
+      });
+    return () => controller.abort();
+  }, [featured]);
+
+  if (featured && !projects?.length) return null;
+
+  return (
+    <section className="projects" id="projects" aria-labelledby="projects-title">
+      <p className="eyebrow">
+        <span /> SELECTED WORK
+      </p>
+      <Heading id="projects-title">
+        Projects &amp; ventures<span className="gold">.</span>
+      </Heading>
+
+      {error && <p className="status">{error}</p>}
+      {projects?.length === 0 && <p className="status">No projects published yet.</p>}
+
+      <div className="project-grid">
+        {projects?.map((project) => (
+          <Link className="project-card" to={`/projects/${project.slug}`} key={project._id}>
+            {project.coverImage && <img src={project.coverImage} alt="" loading="lazy" />}
+            <div className="project-card-body">
+              <p className="project-meta">
+                {[project.role, project.date && new Date(project.date).getUTCFullYear()]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      {featured && (
+        <Link className="secondary" to="/projects">
+          View all projects <span aria-hidden="true">→</span>
+        </Link>
+      )}
+    </section>
+  );
+};

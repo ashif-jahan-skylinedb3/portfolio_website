@@ -1,11 +1,12 @@
-const linkedin = "https://www.linkedin.com/in/ashif-jahan-mba-ab18b111/";
+import { linkedin, Navbar } from "./Navbar";
+
 // Set these to local public asset paths when approved client media is available.
-const portrait = "/public/portrait_image.jpeg";
+const portrait = "/portrait_image.jpeg";
 const video = "";
 
 export const HeroSection = () => {
   return (
-    <main className="hero" id="home">
+    <section className="hero" id="home">
       {video && (
         <video
           className="hero-video"
@@ -18,22 +19,7 @@ export const HeroSection = () => {
         />
       )}
       <div className="hero-grid" aria-hidden="true" />
-      <header className="nav">
-        <a className="brand" href="#home" aria-label="Ashif Jahan home">
-          <span>
-            AJ<span className="gold">.</span>
-          </span>
-          <small>ASHIF JAHAN</small>
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#home" aria-current="page">
-            Home
-          </a>
-          <a href={linkedin} target="_blank" rel="noreferrer">
-            Connect <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
-      </header>
+      <Navbar />
       <section className="hero-inner" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">
@@ -70,26 +56,19 @@ export const HeroSection = () => {
             </a>
           </div>
         </div>
+
         <div className="visual">
-          <div className="visual-frame" aria-hidden="true">
-            <span className="frame-label">AJ / EXECUTIVE PORTFOLIO</span>
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="orbit orbit-three" />
-            <div className="monogram">
-              AJ<span>.</span>
-            </div>
-            <span className="frame-bottom">
-              BUSINESS · TECHNOLOGY · LEADERSHIP
-            </span>
+          <div className="visual-frame">
+            {portrait ? (
+              <img className="portrait" src={portrait} alt="Ashif Jahan" />
+            ) : (
+              <div className="monogram" aria-hidden="true">
+                AJ<span>.</span>
+              </div>
+            )}
           </div>
-          {portrait && (
-            <img className="portrait" src={portrait} alt="Ashif Jahan" />
-          )}
-          <div className="visual-caption">
-            <span>01 / PERSONAL PROFILE</span>
-            <span>SKYLINEDB3</span>
-          </div>
+
+          <div className="visual-caption"></div>
         </div>
       </section>
       <footer className="hero-footer" id="profile">
@@ -99,6 +78,6 @@ export const HeroSection = () => {
           LEADERSHIP <b>·</b> VISION <b>·</b> IMPACT
         </span>
       </footer>
-    </main>
+    </section>
   );
 };
