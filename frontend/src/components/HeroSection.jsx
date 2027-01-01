@@ -18,7 +18,6 @@ export const HeroSection = () => {
           src={video}
         />
       )}
-      <div className="hero-grid" aria-hidden="true" />
       <Navbar />
       <section className="hero-inner" aria-labelledby="hero-title">
         <div className="hero-copy">
@@ -28,7 +27,7 @@ export const HeroSection = () => {
           <h1 id="hero-title">
             Ashif
             <br />
-            Jahan<span className="gold">.</span>
+            Jahan
           </h1>
           <p className="designation">
             MBA <span /> Owner &amp; CEO, SkylineDB3
@@ -51,7 +50,7 @@ export const HeroSection = () => {
             >
               Connect on LinkedIn <span aria-hidden="true">↗</span>
             </a>
-            <a className="secondary" href="#projects">
+            <a className="secondary" href="#about">
               Discover more <span aria-hidden="true">↓</span>
             </a>
           </div>

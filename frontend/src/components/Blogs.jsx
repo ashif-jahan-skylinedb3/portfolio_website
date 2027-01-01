@@ -20,12 +20,19 @@ export const Blogs = ({ latest = false }) => {
 
   return (
     <section className="articles" id="articles" aria-labelledby="articles-title">
-      <p className="eyebrow">
-        <span /> LATEST WRITING
-      </p>
-      <Heading id="articles-title">
-        Articles<span className="gold">.</span>
-      </Heading>
+      <div className="section-head">
+        <div>
+          <p className="eyebrow">
+            <span /> Latest writing
+          </p>
+          <Heading id="articles-title">Articles</Heading>
+        </div>
+        {latest && blogs?.length > 0 && (
+          <Link className="secondary" to="/blog">
+            All articles <span aria-hidden="true">→</span>
+          </Link>
+        )}
+      </div>
 
       {!blogs && !error && <p className="status">Loading articles…</p>}
       {error && <p className="status">{error}</p>}
@@ -52,12 +59,6 @@ export const Blogs = ({ latest = false }) => {
           </Link>
         ))}
       </div>
-
-      {latest && blogs?.length > 0 && (
-        <Link className="secondary" to="/blog">
-          All articles <span aria-hidden="true">→</span>
-        </Link>
-      )}
     </section>
   );
 };

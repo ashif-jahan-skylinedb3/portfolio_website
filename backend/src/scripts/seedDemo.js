@@ -19,19 +19,21 @@ const sampleImage = async (accent) => {
   const rings = [140, 220, 300, 380, 460]
     .map((r) => `<circle cx="1180" cy="420" r="${r}" />`)
     .join("");
+  // Light tones to match the editorial theme; the accent gives each image its own tint
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000">
     <defs>
-      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#10191e" /><stop offset="1" stop-color="${accent}" />
+      <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${accent}" stop-opacity="0" /><stop offset="1" stop-color="${accent}" stop-opacity="0.35" />
       </linearGradient>
       <radialGradient id="glow" cx="0.74" cy="0.42" r="0.5">
-        <stop offset="0" stop-color="#d6b584" stop-opacity="0.3" /><stop offset="1" stop-color="#d6b584" stop-opacity="0" />
+        <stop offset="0" stop-color="#b08d57" stop-opacity="0.3" /><stop offset="1" stop-color="#b08d57" stop-opacity="0" />
       </radialGradient>
     </defs>
-    <rect width="1600" height="1000" fill="url(#bg)" />
+    <rect width="1600" height="1000" fill="#ebe4d8" />
+    <rect width="1600" height="1000" fill="url(#tint)" />
     <rect width="1600" height="1000" fill="url(#glow)" />
-    <g fill="none" stroke="#d6b584" stroke-opacity="0.28">${rings}</g>
-    <text x="96" y="900" font-family="Georgia, serif" font-size="44" letter-spacing="8" fill="#f4f1e9" fill-opacity="0.7">SAMPLE IMAGE</text>
+    <g fill="none" stroke="#1f4a4f" stroke-opacity="0.18">${rings}</g>
+    <text x="96" y="900" font-family="Georgia, serif" font-size="44" letter-spacing="8" fill="#1f4a4f" fill-opacity="0.6">SAMPLE IMAGE</text>
   </svg>`;
 
   const name = `${randomUUID()}.webp`;

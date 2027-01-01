@@ -23,12 +23,19 @@ export const Projects = ({ featured = false }) => {
 
   return (
     <section className="projects" id="projects" aria-labelledby="projects-title">
-      <p className="eyebrow">
-        <span /> SELECTED WORK
-      </p>
-      <Heading id="projects-title">
-        Projects &amp; ventures<span className="gold">.</span>
-      </Heading>
+      <div className="section-head">
+        <div>
+          <p className="eyebrow">
+            <span /> Selected work
+          </p>
+          <Heading id="projects-title">Projects &amp; ventures</Heading>
+        </div>
+        {featured && projects?.length > 0 && (
+          <Link className="secondary" to="/projects">
+            View all projects <span aria-hidden="true">→</span>
+          </Link>
+        )}
+      </div>
 
       {!projects && !error && <p className="status">Loading projects…</p>}
       {error && <p className="status">{error}</p>}
@@ -45,7 +52,6 @@ export const Projects = ({ featured = false }) => {
               ) : (
                 <span className="project-monogram" aria-hidden="true">
                   {project.title.charAt(0)}
-                  <span>.</span>
                 </span>
               )}
             </div>
@@ -61,12 +67,6 @@ export const Projects = ({ featured = false }) => {
           </Link>
         ))}
       </div>
-
-      {featured && projects?.length > 0 && (
-        <Link className="secondary" to="/projects">
-          View all projects <span aria-hidden="true">→</span>
-        </Link>
-      )}
     </section>
   );
 };

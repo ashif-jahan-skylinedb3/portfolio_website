@@ -90,6 +90,18 @@ The roadmap follows the project handoff.
 - [x] `npm run seed:demo`: sample content for development (removable with `-- --remove`)
 - [x] Tests: 89 API, 49 browser end-to-end (editor, articles, homepage) and 7 demo-seed checks, all passing
 
+## Restyle: light editorial (2027-01-02)
+
+- [x] Public site re-themed: ivory/charcoal, deep teal accent, muted gold hairlines, calmer serif headings,
+      system sans body, serif long-form text; removed the trendy touches (tight tracking, gold full stops,
+      corner brackets, hero grid and drift animation)
+- [x] Theme tokens in `index.css`; the admin keeps the dark theme via overrides, and the admin preview shows the
+      light public look (also fixed the admin `h1` rule shrinking the preview headline)
+- [x] Section headers with "View all" on the right; alternating paper bands; dark teal footer
+- [x] New homepage **Profile** section (`About.jsx`, frontend-only like the hero). MBA and Owner & CEO,
+      SkylineDB3 are real. The biography, years and sector are **[placeholders]** awaiting approved copy.
+- [x] Sample images in `seed:demo` regenerated in light tones
+
 ## Phase 5 and 6
 
 Additional sections (to be discussed), then production: Nginx + HTTPS, Express serving the React build,
@@ -100,7 +112,6 @@ Additional sections (to be discussed), then production: Nginx + HTTPS, Express s
 - Admin table scrolls horizontally on phones. Acceptable for an admin, revisit in the refinement pass.
 - Login rate limiting is in memory, so it resets on restart. Fine for a single instance.
 - `blogs.model.js` still uses `new mongoose.model`. It will be cleaned up when blogs are implemented.
-- Dead CSS: `.frame-label` and `.frame-bottom` (refinement pass).
 - Uploads that are never saved, because the form was cancelled after uploading, stay on disk as orphans. A
   cleanup script (files not referenced by any project or blog) can be added with blogs.
 - Production: Nginx should serve `/uploads` directly, and the `uploads/` folder must be included in VPS

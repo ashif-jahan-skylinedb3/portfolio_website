@@ -10,9 +10,7 @@ export const NotFoundPage = () => {
         <p className="eyebrow">
           <span /> 404
         </p>
-        <h1>
-          Page not found<span className="gold">.</span>
-        </h1>
+        <h1>Page not found</h1>
         <p className="status">The page you are looking for does not exist or has moved.</p>
         <Link className="secondary" to="/">
           Back to home <span aria-hidden="true">→</span>

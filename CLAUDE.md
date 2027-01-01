@@ -50,10 +50,10 @@ Production will use MongoDB on the existing VPS. **Don't install or run MongoDB 
     ├── main.jsx               StrictMode + BrowserRouter
     ├── App.jsx                all routes; imports App.css
     ├── api.js                 fetch wrapper: JSON body, throws Error with .status
-    ├── index.css              global reset/theme, --gold
+    ├── index.css              reset + theme tokens (--paper, --ink, --accent, --gold...); light for the public site
     ├── App.css                all component styles, grouped by /* Section */ comments
     ├── format.js              formatDate (en-GB, UTC)
-    ├── components/            Navbar, HeroSection, Projects, Blogs, Footer (public pages only), ImageField,
+    ├── components/            Navbar, HeroSection, About, Projects, Blogs, Footer (public pages only), ImageField,
     │                          RichTextEditor (TipTap)
     ├── pages/                 HomePage, ProjectsPage, ProjectDetails (+ ProjectView), BlogPage, BlogDetails (+ BlogView),
     │                          NotFoundPage, admin/ (Login, ManageProjects, ManageBlogs (lazy), Settings)
@@ -142,9 +142,15 @@ From `frontend/`:
 - Components are **named** exports; `App` is the only default export. Use `react-router`, not `react-router-dom`.
 - Data fetching uses `api()` in `useEffect` with an `AbortController` cleanup. No data libraries.
 - Static assets are referenced from `frontend/public/` by root path (`/file.jpg`).
-- Design language: dark teal/charcoal, gold `--gold` accent, Georgia serif for display, plus `.eyebrow`,
-  `.primary` and `.secondary`. Style `h1` per section (`.hero h1`, `.projects h1`...), never globally.
-  The older hero CSS is minified; new CSS is written readable.
+- Design language (public): **light editorial**. Ivory paper, charcoal ink, deep teal `--accent` for buttons and
+  links, muted gold `--gold` for hairlines only (use `--gold-text` for gold text: contrast). Georgia serif for
+  headings and long-form text, system sans for UI. Normal letter-spacing on headings; no gold full stops after
+  headings (only the "AJ." logo keeps one) and no corner brackets. Shared: `.eyebrow`, `.primary`,
+  `.secondary`, `.section-head`. Sections use `padding-inline: var(--inline)` for full-width bands with a
+  `--container` content width.
+- Colours always come from the tokens. `.admin` redefines them to the original dark theme, and `.admin-preview`
+  resets them to light, so shared classes (`.primary`, `.article-body`, previews) work in both.
+- Style `h1` per section (`.hero h1`, `.section-head h1`...), never globally. CSS is written readable.
 - Accessibility: one `<main>` per page, decorative elements `aria-hidden`, reduced-motion handling kept.
   The client's name, title and portrait are real. Don't invent copy; use marked placeholders.
 
